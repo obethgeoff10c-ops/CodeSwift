@@ -34,16 +34,18 @@ export interface ConsultantProfileConfig {
   linkedinUrl?: string;
 }
 
+import { CONTACT_CONFIG } from "./contact-config";
+
 export const CONSULTANT_PROFILE: ConsultantProfileConfig = {
-  fullName: "Independent Principal Consultant",
-  role: "Founder & Technology Consultant · CodeSwift",
-  location: "Working with businesses globally",
-  photoUrl: "", // Add a path like "/consultant.jpg" in public/ when ready
-  photoAlt: "CodeSwift Independent Technology Consultant",
+  fullName: "Obeth Geoff",
+  role: "Founder & Independent Technology Consultant",
+  location: "CodeSwift – Technology & Intelligence",
+  photoUrl: "", // Add a path like "/images/founder.jpg" in public/images/ when ready
+  photoAlt: "Obeth Geoff — Founder & Independent Technology Consultant at CodeSwift",
   biography:
-    "CodeSwift is operated as an independent technology consultancy dedicated to building practical, high-craft digital systems. Every engagement combines hands-on software engineering, applied AI and machine learning, and direct understanding of day-to-day business operations.",
+    "Obeth Geoff founded CodeSwift as an independent technology consultancy focused on AI, intelligent automation, software engineering, and practical business systems. Every engagement is led directly from architecture through production delivery.",
   directCommunicationStatement:
-    "When you work with CodeSwift, you communicate directly with the independent consultant who designs, architects, and engineers your solution—never through account managers or outsourced handoffs.",
+    "When you work with CodeSwift, you communicate directly with Obeth Geoff—the independent consultant who designs, architects, and engineers your solution.",
   technicalSkills: [
     {
       category: "AI & Automation",
@@ -66,6 +68,6 @@ export const CONSULTANT_PROFILE: ConsultantProfileConfig = {
   education: [],
   // Populate with verified certifications when ready — intentionally left empty to avoid fabricated credentials
   certifications: [],
-  githubUrl: "https://github.com",
-  linkedinUrl: "https://linkedin.com",
+  githubUrl: "https://github.com/obethgeoff10c-ops",
+  linkedinUrl: CONTACT_CONFIG.linkedinUrl || undefined,
 };

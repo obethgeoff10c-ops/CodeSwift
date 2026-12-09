@@ -19,6 +19,10 @@ export const CONTACT_CONFIG = {
    * Optional Calendly (or Cal.com) booking URL, e.g. "https://calendly.com/codeswift/discovery"
    */
   calendlyUrl: (process.env.NEXT_PUBLIC_CALENDLY_URL || "").trim(),
+  /**
+   * Optional Founder LinkedIn profile URL, e.g. "https://www.linkedin.com/in/obeth-geoff"
+   */
+  linkedinUrl: (process.env.NEXT_PUBLIC_LINKEDIN_URL || "").trim(),
 } as const;
 
 export const SERVICE_CHOICES = [
@@ -60,9 +64,9 @@ export const INDUSTRY_CHOICES = [
 
 export function buildWhatsAppGreeting(serviceName?: string): string {
   if (serviceName && serviceName.trim()) {
-    return `Hello CodeSwift, I'm reaching out to enquire about ${serviceName.trim()} for my business. I'd love to discuss requirements and next steps.`;
+    return `Hello CodeSwift! I visited your website regarding ${serviceName.trim()} and would like to discuss a technology solution for my business. Could you please assist me?`;
   }
-  return "Hello CodeSwift, I'm reaching out to discuss a technology project for my business. I'd love to share my requirements and explore how we can work together.";
+  return "Hello CodeSwift! I visited your website and would like to discuss a technology solution for my business. Could you please assist me?";
 }
 
 export function getWhatsAppUrl(serviceName?: string): string | null {

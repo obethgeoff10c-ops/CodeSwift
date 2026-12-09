@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Mail } from "lucide-react";
 import { BRAND } from "@/lib/brand";
+import { CONTACT_CONFIG } from "@/lib/contact-config";
 import { BrandMark } from "@/components";
 
 function LinkedInIcon({ className }: { className?: string }) {
@@ -42,10 +43,12 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" aria-label={BRAND.name}>
-              <BrandMark size="md" showWordmark showDescriptor={false} />
+            <Link href="/" aria-label={BRAND.name} className="inline-block">
+              <BrandMark variant="full" surface="light" size="md" interactive />
             </Link>
-            <p className="mt-3 text-sm text-[#4B5563]">{BRAND.tagline}</p>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#6B7280]">
+              Independent Technology Consultancy · {BRAND.descriptor}
+            </p>
           </div>
 
           {/* Quick Links */}
@@ -126,8 +129,10 @@ export function SiteFooter() {
             </h3>
             <div className="mt-4 flex items-center gap-2">
               {[
-                { label: "LinkedIn", href: "https://linkedin.com", Icon: LinkedInIcon },
-                { label: "GitHub", href: "https://github.com", Icon: GitHubIcon },
+                ...(CONTACT_CONFIG.linkedinUrl
+                  ? [{ label: "LinkedIn", href: CONTACT_CONFIG.linkedinUrl, Icon: LinkedInIcon }]
+                  : []),
+                { label: "GitHub", href: "https://github.com/obethgeoff10c-ops", Icon: GitHubIcon },
                 { label: "Email", href: `mailto:${BRAND.email}`, Icon: Mail },
               ].map(({ label, href, Icon }) => (
                 <a

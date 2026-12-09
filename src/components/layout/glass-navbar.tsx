@@ -52,10 +52,10 @@ export function GlassNavbar({
       >
         <Link
           href="/"
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A1A]/60 rounded-xl"
+          className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A1A]/60 rounded-xl"
           aria-label={`${BRAND.name} — ${BRAND.descriptor}`}
         >
-          <BrandMark size="sm" showWordmark showDescriptor={false} />
+          <BrandMark variant="compact" surface="light" size="sm" interactive />
         </Link>
 
         {/* Center Navigation */}

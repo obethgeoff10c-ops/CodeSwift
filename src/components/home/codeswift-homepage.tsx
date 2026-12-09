@@ -24,6 +24,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
+import { CONTACT_CONFIG } from "@/lib/contact-config";
 import {
   FloatingObject,
   GlassNavbar,
@@ -32,6 +33,7 @@ import {
   SectionReveal,
 } from "@/components";
 import { HeroRibbonStage } from "@/components/three/hero-ribbon-stage";
+import { FounderSection } from "./founder-section";
 import { SiteFooter } from "./site-footer";
 
 const SERVICES_GRID = [
@@ -189,6 +191,53 @@ export function CodeSwiftHomepage() {
                   From intelligent AI automation to powerful digital solutions,
                   we transform ideas into reality.
                 </p>
+              </SectionReveal>
+
+              {/* Compact Founder Identity Bar */}
+              <SectionReveal delay={0.15}>
+                <div className="mt-6 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/80 px-4 py-2.5 backdrop-blur-xl shadow-[0_12px_28px_-16px_rgba(17,19,24,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111318] font-display text-xs font-bold text-[#FF6A1A]">
+                    OG
+                  </span>
+                  <div className="leading-tight">
+                    <p className="text-xs font-bold text-[#111318]">
+                      Obeth Geoff
+                    </p>
+                    <p className="text-[0.6875rem] text-[#6B7280]">
+                      Founder &amp; Independent Technology Consultant
+                    </p>
+                  </div>
+                  {CONTACT_CONFIG.linkedinUrl && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-6 w-px bg-black/10 sm:block"
+                      />
+                      <a
+                        href={CONTACT_CONFIG.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3EB] px-3 py-1 text-[0.6875rem] font-semibold text-[#FF6A1A] transition-colors hover:bg-[#FF6A1A] hover:text-white"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        >
+                          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                          <rect width="4" height="12" x="2" y="9" />
+                          <circle cx="4" cy="4" r="2" />
+                        </svg>
+                        Connect on LinkedIn
+                      </a>
+                    </>
+                  )}
+                </div>
               </SectionReveal>
 
               <SectionReveal delay={0.18}>
@@ -534,7 +583,10 @@ export function CodeSwiftHomepage() {
           </div>
         </section>
 
-        {/* 6. DARK CTA BANNER WITH 3D MOLTEN-ORANGE ORBITAL RING */}
+        {/* 6. MEET THE FOUNDER */}
+        <FounderSection />
+
+        {/* 7. DARK CTA BANNER WITH 3D MOLTEN-ORANGE ORBITAL RING */}
         <section id="contact" className="pb-20 pt-6">
           <SectionReveal>
             <div className="relative overflow-hidden rounded-[2.25rem] bg-[#0B0D12] px-6 py-10 text-white shadow-[0_36px_90px_-24px_rgba(17,19,24,0.52)] sm:px-10 sm:py-12">

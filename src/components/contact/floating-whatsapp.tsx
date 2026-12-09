@@ -33,7 +33,7 @@ export function FloatingWhatsApp() {
   const [copied, setCopied] = React.useState(false);
 
   const inferredService = inferServiceFromPath(pathname);
-  const whatsappUrl = getWhatsAppUrl(inferredService);
+  const whatsappUrl = getWhatsAppUrl();
   const greeting = buildWhatsAppGreeting(inferredService);
 
   const handleCopy = () => {
